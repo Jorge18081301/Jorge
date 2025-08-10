@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMG Hosting</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sky-blue: #87CEEB;
+            --deep-sky-blue: #00BFFF;
+            --dark-blue: #0c2461;
+            --white: #ffffff;
+            --light-gray: #f4f7f9;
+            --dark-gray: #333333;
+            --text-color: #555;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --background-color: var(--white);
+            --card-background: var(--white);
+            --text-primary: var(--dark-blue);
+            --text-secondary: var(--text-color);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --border-color: #ddd;
+        }
+
+        body.dark-mode {
+            --sky-blue: #00BFFF;
+            --deep-sky-blue: #87CEEB;
+            --dark-blue: #87CEEB;
+            --white: #1a1a2e;
+            --light-gray: #16213e;
+            --dark-gray: #e0e0e0;
+            --text-color: #a9a9b3;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --background-color: #0f172a;
+            --card-background: #1e293b;
+            --text-primary: var(--white);
+            --text-secondary: #bdc3c7;
+            --header-bg: rgba(15, 23, 42, 0.8);
+            --border-color: #4a4a5a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, var(--sky-blue), var(--dark-blue), var(--deep-sky-blue));
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            opacity: 0.15;
+        }
+        
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--deep-sky-blue), var(--sky-blue));
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(0, 191, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 191, 255, 0.6);
+        }
+
+        .btn-discord {
+            background-color: #5865F2;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-discord:hover {
+            background-color: #4f5bda;
+        }
+        
+        .btn-discord i {
+            font-size: 1.5rem;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            padding: 4px;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            text-decoration: none;
+            border: 3px solid var(--dark-blue);
+            padding: 5px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .logo:hover {
+            border-color: var(--deep-sky-blue);
+            color: var(--deep-sky-blue);
+        }
+        
+        .logo span {
+            color: var(--deep-sky-blue);
+        }
+
+        .main-nav {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .main-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--deep-sky-blue);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .theme-switcher {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        .theme-switcher .fa-sun { display: none; }
+        body.dark-mode .theme-switcher .fa-sun { display: inline-block; }
+        body.dark-mode .theme-switcher .fa-moon { display: none; }
+        
+        .language-switcher select {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 5px;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .language-switcher select option {
+            background-color: var(--card-background);
+            color: var(--text-primary);
+        }
+
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(12, 36, 97, 0.9), rgba(0, 191, 255, 0.8));
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        #plans {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+            transition: background-color 0.3s ease;
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tab-button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid var(--sky-blue);
+            color: var(--sky-blue);
+            background-color: var(--card-background);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background-color: var(--deep-sky-blue);
+            color: #ffffff;
+            border-color: var(--deep-sky-blue);
+        }
+        
+        .tab-button:hover:not(.active) {
+            background-color: var(--sky-blue);
+            color: #ffffff;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .plan-header { text-align: center; margin-bottom: 40px; }
+        .plan-header h3 { font-size: 1.5rem; color: var(--dark-gray); }
+        .plan-header p { color: var(--text-secondary); }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .plan-card {
+            background: var(--card-background);
+            border-radius: 15px;
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--sky-blue);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        body.dark-mode .plan-card:hover { box-shadow: 0 20px 40px rgba(0, 191, 255, 0.2); }
+
+        .plan-card.featured {
+            border-top-color: var(--deep-sky-blue);
+            transform: scale(1.05);
+        }
+        .plan-card.featured:hover { transform: scale(1.05) translateY(-10px); }
+
+        .plan-card h4 { font-size: 1.5rem; color: var(--text-primary); margin-bottom: 15px; }
+        .plan-price { font-size: 2.8rem; font-weight: 700; color: var(--deep-sky-blue); margin-bottom: 5px; }
+        .plan-price span { font-size: 1rem; font-weight: 400; color: var(--text-secondary); }
+        .plan-features { list-style: none; margin: 25px 0; text-align: left; padding-left: 15px; }
+        .plan-features li { margin-bottom: 12px; position: relative; }
+        .plan-features li::before { content: '✓'; color: var(--deep-sky-blue); font-weight: bold; margin-right: 10px; }
+
+        #extra-services { padding: 80px 0; background-color: var(--background-color); transition: background-color 0.3s ease;}
+        .extra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .extra-card {
+            background: var(--card-background);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+        .extra-card h3 { font-size: 1.8rem; margin-bottom: 15px; color: var(--text-primary); }
+        .extra-card p { font-size: 1.1rem; color: var(--text-secondary); }
+
+        #clients {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+            transition: background-color 0.3s ease;
+        }
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+        .client-card {
+            background: var(--card-background);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .client-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+        .client-card i {
+            font-size: 2.5rem;
+            color: var(--deep-sky-blue);
+            margin-bottom: 15px;
+        }
+        .client-card h4 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        #feedback { padding: 100px 0; background-color: var(--background-color); transition: background-color 0.3s ease; }
+        .suggestion-form { max-width: 600px; margin: 0 auto;}
+        .suggestion-form input, .suggestion-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            background-color: var(--light-gray);
+            color: var(--text-primary);
+        }
+        .suggestion-form textarea { resize: vertical; min-height: 120px; }
+
+        .main-footer {
+            background-color: var(--dark-blue);
+            color: #ffffff;
+            padding-top: 120px;
+            position: relative;
+        }
+        body.dark-mode .main-footer { background-color: #0f172a; }
+        .footer-content { text-align: center; padding-bottom: 20px; }
+        .footer-content p { margin: 0; opacity: 0.8; }
+        
+        .footer-wave-container { position: absolute; top: 0; left: 0; width: 100%; height: 100px; overflow: hidden; transform: translateY(-100%); }
+        .waves { position:relative; width: 100%; height:150px; margin-bottom: -7px; }
+        .parallax > use { animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite; }
+        .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+        .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+        .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+        .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+        @keyframes move-forever { 0% { transform: translate3d(-90px,0,0); } 100% { transform: translate3d(85px,0,0); } }
+        .wave-fill { fill: var(--light-gray); transition: fill 0.3s ease; }
+        
+        @media (max-width: 1100px) {
+           .main-nav { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .header-controls .btn-discord span { display: none; }
+            .section-title { font-size: 2.2rem; }
+            .hero-content h1 { font-size: 3rem; }
+            .plans-grid { grid-template-columns: 1fr; }
+            .plan-card.featured { transform: scale(1); }
+            .plan-card.featured:hover { transform: translateY(-10px); }
+            .tabs-container { gap: 10px; }
+            .tab-button { padding: 8px 18px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">TMG<span>Hosting</span></a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#hero" data-lang-es="Inicio" data-lang-en="Home">Inicio</a></li>
+                    <li><a href="#plans" data-lang-es="Planes" data-lang-en="Plans">Planes</a></li>
+                    <li><a href="#clients" data-lang-es="Clientes" data-lang-en="Clients">Clientes</a></li>
+                    <li><a href="#feedback" data-lang-es="Sugerencias" data-lang-en="Feedback">Sugerencias</a></li>
+                </ul>
+            </nav>
+            <div class="header-controls">
+                <a href="https://discord.com/oauth2/authorize?client_id=1392691702938210315" target="_blank" class="btn btn-discord">
+                    <i class="fab fa-discord"></i>
+                    <span data-lang-es="Registrarse con Discord" data-lang-en="Login with Discord">Registrarse con Discord</span>
+                </a>
+                <div class="theme-switcher" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="language-switcher">
+                    <select id="language-select">
+                        <option value="es">ES</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div id="particles-js"></div>
+            <div class="hero-content fade-in">
+                <h1 data-lang-es="El Hosting Que Tu Servidor Merece" data-lang-en="The Hosting Your Server Deserves">El Hosting Que Tu Servidor Merece</h1>
+                <p data-lang-es="Potencia, velocidad y estabilidad para tus juegos. Con protección Anti-DDoS y soporte 24/7, TMG Hosting es tu mejor aliado." data-lang-en="Power, speed, and stability for your games. With Anti-DDoS protection and 24/7 support, TMG Hosting is your best ally.">Potencia, velocidad y estabilidad para tus juegos. Con protección Anti-DDoS y soporte 24/7, TMG Hosting es tu mejor aliado.</p>
+                <a href="#plans" class="btn btn-primary" data-lang-es="Ver Planes Ahora" data-lang-en="See Plans Now">Ver Planes Ahora</a>
+            </div>
+        </section>
+
+        <section id="plans">
+            <div class="container">
+                <h2 class="section-title fade-in" data-lang-es="Nuestros Planes" data-lang-en="Our Plans">Nuestros Planes</h2>
+                <p class="section-subtitle fade-in" data-lang-es="Elige el plan perfecto para tu comunidad. Todos nuestros planes incluyen Panel Pterodactyl, Protección Anti-DDoS y el mejor Soporte Técnico." data-lang-en="Choose the perfect plan for your community. All our plans include Pterodactyl Panel, Anti-DDoS Protection, and the best Technical Support.">Elige el plan perfecto para tu comunidad. Todos nuestros planes incluyen Panel Pterodactyl, Protección Anti-DDoS y el mejor Soporte Técnico.</p>
+                <div class="tabs-container fade-in">
+                    <button class="tab-button active" data-tab="mta">MTA</button>
+                    <button class="tab-button" data-tab="samp">SAMP</button>
+                    <button class="tab-button" data-tab="minecraft">Minecraft</button>
+                    <button class="tab-button" data-tab="vps">VPS</button>
+                    <button class="tab-button" data-tab="web">Web Hosting</button>
+                </div>
+
+                <div id="mta" class="tab-content active">
+                    <div class="plans-grid">
+                        <div class="plan-card fade-in"><h4>Plan 1</h4><div class="plan-price">$2.50<span>/mes</span></div><ul class="plan-features"><li>1 GB RAM DDR5</li><li>3 GB SSD NVME</li><li>64 SLOTS</li><li data-lang-es="Ancho de banda ILIMITADO" data-lang-en="UNLIMITED Bandwidth">Ancho de banda ILIMITADO</li><li data-lang-es="Base de datos MySQL" data-lang-en="MySQL Database">Base de datos MySQL</li><li data-lang-es="Protección DDoS" data-lang-en="DDoS Protection">Protección DDoS</li><li data-lang-es="Soporte 24/7" data-lang-en="24/7 Support">Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card fade-in"><h4>Plan 2</h4><div class="plan-price">$3.50<span>/mes</span></div><ul class="plan-features"><li>2 GB RAM DDR5</li><li>4 GB SSD NVME</li><li>100 SLOTS</li><li data-lang-es="Ancho de banda ILIMITADO" data-lang-en="UNLIMITED Bandwidth">Ancho de banda ILIMITADO</li><li data-lang-es="Base de datos MySQL" data-lang-en="MySQL Database">Base de datos MySQL</li><li data-lang-es="Protección DDoS" data-lang-en="DDoS Protection">Protección DDoS</li><li data-lang-es="Soporte 24/7" data-lang-en="24/7 Support">Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card featured fade-in"><h4>Plan 3</h4><div class="plan-price">$6.00<span>/mes</span></div><ul class="plan-features"><li>3 GB RAM DDR5</li><li>6 GB SSD NVME</li><li>150 SLOTS</li><li data-lang-es="Ancho de banda ILIMITADO" data-lang-en="UNLIMITED Bandwidth">Ancho de banda ILIMITADO</li><li data-lang-es="Base de datos MySQL" data-lang-en="MySQL Database">Base de datos MySQL</li><li data-lang-es="Protección DDoS" data-lang-en="DDoS Protection">Protección DDoS</li><li data-lang-es="Soporte 24/7" data-lang-en="24/7 Support">Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card fade-in"><h4>Plan 4</h4><div class="plan-price">$8.00<span>/mes</span></div><ul class="plan-features"><li>4 GB RAM DDR5</li><li>8 GB SSD NVME</li><li>200 SLOTS</li><li data-lang-es="Ancho de banda ILIMITADO" data-lang-en="UNLIMITED Bandwidth">Ancho de banda ILIMITADO</li><li data-lang-es="Base de datos MySQL" data-lang-en="MySQL Database">Base de datos MySQL</li><li data-lang-es="Protección DDoS" data-lang-en="DDoS Protection">Protección DDoS</li><li data-lang-es="Soporte 24/7" data-lang-en="24/7 Support">Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card fade-in"><h4>Plan 5</h4><div class="plan-price">$10.00<span>/mes</span></div><ul class="plan-features"><li>6 GB RAM DDR5</li><li>12 GB SSD NVME</li><li>250 SLOTS</li><li data-lang-es="Ancho de banda ILIMITADO" data-lang-en="UNLIMITED Bandwidth">Ancho de banda ILIMITADO</li><li data-lang-es="Base de datos MySQL" data-lang-en="MySQL Database">Base de datos MySQL</li><li data-lang-es="Protección DDoS" data-lang-en="DDoS Protection">Protección DDoS</li><li data-lang-es="Soporte 24/7" data-lang-en="24/7 Support">Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card fade-in"><h4>Plan 6</h4><div class="plan-price">$15.50<span>/mes</span></div><ul class="plan-features"><li data-lang-es="RAM Ilimitada" data-lang-en="Unlimited RAM">RAM Ilimitada</li><li data-lang-es="Almacenamiento Ilimitado" data-lang-en="Unlimited Storage">Almacenamiento Ilimitado</li><li data-lang-es="Slots Ilimitados" data-lang-en="Unlimited Slots">Slots Ilimitados</li><li data-lang-es="Ancho de banda ILIMITADO" data-lang-en="UNLIMITED Bandwidth">Ancho de banda ILIMITADO</li><li data-lang-es="Base de datos MySQL" data-lang-en="MySQL Database">Base de datos MySQL</li><li data-lang-es="Protección DDoS" data-lang-en="DDoS Protection">Protección DDoS</li><li data-lang-es="Soporte 24/7" data-lang-en="24/7 Support">Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    </div>
+                </div>
+
+                <div id="samp" class="tab-content"><div class="plans-grid">
+                     <div class="plan-card"><h4>Plan 1</h4><div class="plan-price">$2.50<span>/mes</span></div><ul class="plan-features"><li>1 GB RAM DDR5</li><li>3 GB SSD NVME</li><li>64 SLOTS</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card"><h4>Plan 2</h4><div class="plan-price">$3.50<span>/mes</span></div><ul class="plan-features"><li>2 GB RAM DDR5</li><li>4 GB SSD NVME</li><li>100 SLOTS</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card featured"><h4>Plan 3</h4><div class="plan-price">$6.00<span>/mes</span></div><ul class="plan-features"><li>3 GB RAM DDR5</li><li>6 GB SSD NVME</li><li>150 SLOTS</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card"><h4>Plan 4</h4><div class="plan-price">$8.00<span>/mes</span></div><ul class="plan-features"><li>4 GB RAM DDR5</li><li>8 GB SSD NVME</li><li>200 SLOTS</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card"><h4>Plan 5</h4><div class="plan-price">$10.00<span>/mes</span></div><ul class="plan-features"><li>6 GB RAM DDR5</li><li>12 GB SSD NVME</li><li>250 SLOTS</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card"><h4>Plan 6</h4><div class="plan-price">$15.50<span>/mes</span></div><ul class="plan-features"><li>RAM Ilimitada</li><li>Almacenamiento Ilimitado</li><li>Slots Ilimitados</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                </div></div>
+
+                <div id="minecraft" class="tab-content"><div class="plans-grid">
+                     <div class="plan-card"><h4>Plan 1</h4><div class="plan-price">$2.50<span>/mes</span></div><ul class="plan-features"><li>1 GB RAM DDR5</li><li>3 GB SSD NVME</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card"><h4>Plan 2</h4><div class="plan-price">$3.50<span>/mes</span></div><ul class="plan-features"><li>2 GB RAM DDR5</li><li>4 GB SSD NVME</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card featured"><h4>Plan 3</h4><div class="plan-price">$6.00<span>/mes</span></div><ul class="plan-features"><li>3 GB RAM DDR5</li><li>6 GB SSD NVME</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card"><h4>Plan 4</h4><div class="plan-price">$8.00<span>/mes</span></div><ul class="plan-features"><li>4 GB RAM DDR5</li><li>8 GB SSD NVME</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card"><h4>Plan 5</h4><div class="plan-price">$10.00<span>/mes</span></div><ul class="plan-features"><li>6 GB RAM DDR5</li><li>12 GB SSD NVME</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    <div class="plan-card"><h4>Plan 6</h4><div class="plan-price">$15.50<span>/mes</span></div><ul class="plan-features"><li>RAM Ilimitada</li><li>Almacenamiento Ilimitado</li><li>Ancho de banda ILIMITADO</li><li>Base de datos MySQL</li><li>Protección DDoS</li><li>Soporte 24/7</li><li>Uptime 99.9%</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                </div></div>
+                
+                <div id="vps" class="tab-content">
+                    <div class="plan-header"><h3 data-lang-es="Planes de Servidores Virtuales Privados (VPS)" data-lang-en="Virtual Private Servers (VPS) Plans">Planes VPS</h3><p data-lang-es="Instalación de Pterodactyl por $10 USD (Gratuita desde el plan de 8GB en adelante)." data-lang-en="Pterodactyl installation for $10 USD (Free from the 8GB plan onwards).">Instalación de Pterodactyl por $10 USD (Gratuita desde el plan de 8GB en adelante).</p></div>
+                    <div class="plans-grid">
+                        <div class="plan-card"><h4>VPS 4GB</h4><div class="plan-price">$6<span>/mes</span></div><ul class="plan-features"><li>2 vCores Intel Xeon</li><li>4GB DDR4 RAM</li><li>80GB NVMe M.2</li><li>Red 1Gb/s</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card"><h4>VPS 6GB</h4><div class="plan-price">$8<span>/mes</span></div><ul class="plan-features"><li>3 vCores Intel Xeon</li><li>6GB DDR4 RAM</li><li>120GB NVMe M.2</li><li>Red 1Gb/s</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card featured"><h4>VPS 8GB</h4><div class="plan-price">$11<span>/mes</span></div><ul class="plan-features"><li>4 vCores Intel Xeon</li><li>8GB DDR4 RAM</li><li>160GB NVMe M.2</li><li>Red 1Gb/s</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card"><h4>VPS 12GB</h4><div class="plan-price">$14<span>/mes</span></div><ul class="plan-features"><li>4 vCores Intel Xeon</li><li>12GB DDR4 RAM</li><li>180GB NVMe M.2</li><li>Red 1Gb/s</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card"><h4>VPS 16GB</h4><div class="plan-price">$20<span>/mes</span></div><ul class="plan-features"><li>5 vCores Intel Xeon</li><li>16GB DDR4 RAM</li><li>200GB NVMe M.2</li><li>Red 1Gb/s</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card"><h4>VPS 24GB</h4><div class="plan-price">$24<span>/mes</span></div><ul class="plan-features"><li>6 vCores Intel Xeon</li><li>24GB DDR4 RAM</li><li>230GB NVMe M.2</li><li>Red 1Gb/s</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    </div>
+                </div>
+                
+                <div id="web" class="tab-content">
+                    <div class="plan-header"><h3 data-lang-es="Planes de Hosting Web con NGINX" data-lang-en="Web Hosting Plans with NGINX">Planes Web NGINX</h3><p data-lang-es="Perfectos para alojar tu página web, foro o tienda online con la máxima velocidad." data-lang-en="Perfect for hosting your website, forum, or online store with maximum speed.">Perfectos para alojar tu página web, foro o tienda online.</p></div>
+                    <div class="plans-grid">
+                        <div class="plan-card"><h4>Web Plan 1</h4><div class="plan-price">$2.00<span>/mes</span></div><ul class="plan-features"><li>170 MB RAM</li><li>170 MB SSD</li><li>1 Base de Datos</li><li>1 Copia de Seguridad</li><li>100% CPU</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card"><h4>Web Plan 2</h4><div class="plan-price">$1.20<span>/mes</span></div><ul class="plan-features"><li>250 MB RAM</li><li>250 MB SSD</li><li>2 Bases de Datos</li><li>2 Copias de Seguridad</li><li>100% CPU</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card featured"><h4>Web Plan 3</h4><div class="plan-price">$3.20<span>/mes</span></div><ul class="plan-features"><li>300 MB RAM</li><li>300 MB SSD</li><li>3 Bases de Datos</li><li>4 Copias de Seguridad</li><li>100% CPU</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card"><h4>Web Plan 4</h4><div class="plan-price">$4.20<span>/mes</span></div><ul class="plan-features"><li>400 MB RAM</li><li>400 MB SSD</li><li>4 Bases de Datos</li><li>5 Copias de Seguridad</li><li>100% CPU</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                        <div class="plan-card"><h4>Web Plan 5</h4><div class="plan-price">$5.80<span>/mes</span></div><ul class="plan-features"><li>530 MB RAM</li><li>530 MB SSD</li><li>5 Bases de Datos</li><li>5 Copias de Seguridad</li><li>100% CPU</li></ul><a href="https://discord.gg/xFfU6r29" target="_blank" class="btn btn-primary" data-lang-es="Contratar" data-lang-en="Purchase">Contratar</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="extra-services">
+            <div class="container">
+                <div class="extra-grid">
+                    <div class="extra-card fade-in">
+                        <h3 data-lang-es="Bot de Discord" data-lang-en="Discord Bot">Bot de Discord</h3>
+                        <p data-lang-es="¡Próximamente! Estamos desarrollando un bot exclusivo para nuestros clientes que facilitará la gestión de tu servidor directamente desde Discord." data-lang-en="Coming soon! We are developing an exclusive bot for our clients that will facilitate server management directly from Discord.">¡Próximamente! Estamos desarrollando un bot exclusivo para nuestros clientes que facilitará la gestión de tu servidor directamente desde Discord.</p>
+                    </div>
+                    <div class="extra-card fade-in" style="transition-delay: 0.2s;">
+                        <h3 data-lang-es="Creación de Scripts" data-lang-en="Script Creation">Creación de Scripts</h3>
+                        <p data-lang-es="¿Necesitas un script a medida para tu servidor? Nuestro equipo de desarrolladores puede crearlo para ti. ¡Contáctanos para una cotización!" data-lang-en="Need a custom script for your server? Our team of developers can create it for you. Contact us for a quote!">¿Necesitas un script a medida para tu servidor? Nuestro equipo de desarrolladores puede crearlo para ti. ¡Contáctanos para una cotización!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clients">
+            <div class="container">
+                <h2 class="section-title fade-in" data-lang-es="Confían en Nosotros" data-lang-en="Trusted By">Confían en Nosotros</h2>
+                <div class="clients-grid fade-in">
+                    <div class="client-card">
+                        <i class="fas fa-star"></i>
+                        <h4 data-lang-es="Partner Estratégico" data-lang-en="Strategic Partner">Partner Estratégico</h4>
+                    </div>
+                    <div class="client-card">
+                        <i class="fas fa-users"></i>
+                        <h4 data-lang-es="Comunidad Destacada" data-lang-en="Featured Community">Comunidad Destacada</h4>
+                    </div>
+                    <div class="client-card">
+                        <i class="fas fa-server"></i>
+                        <h4 data-lang-es="Servidor de Éxito" data-lang-en="Successful Server">Servidor de Éxito</h4>
+                    </div>
+                    <div class="client-card">
+                        <i class="fas fa-shield-halved"></i>
+                        <h4 data-lang-es="Cliente Protegido" data-lang-en="Protected Client">Cliente Protegido</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback">
+            <div class="container">
+                 <h2 class="section-title fade-in" data-lang-es="¿Tienes una Sugerencia?" data-lang-en="Have a Suggestion?">¿Tienes una Sugerencia?</h2>
+                 <p class="section-subtitle fade-in" data-lang-es="Nos encanta mejorar. ¡Déjanos tu idea o sugerencia para que podamos seguir creciendo y ofreciéndote el mejor servicio!" data-lang-en="We love to improve. Leave us your idea or suggestion so we can keep growing and offering you the best service!">Nos encanta mejorar. ¡Déjanos tu idea o sugerencia para que podamos seguir creciendo y ofreciéndote el mejor servicio!</p>
+                 <form action="#" class="suggestion-form fade-in">
+                     <input type="text" name="name" data-lang-placeholder-es="Tu Nombre (Opcional)" data-lang-placeholder-en="Your Name (Optional)" placeholder="Tu Nombre (Opcional)">
+                     <input type="email" name="email" data-lang-placeholder-es="Tu Email (Opcional)" data-lang-placeholder-en="Your Email (Optional)" placeholder="Tu Email (Opcional)">
+                     <textarea name="suggestion" data-lang-placeholder-es="Escribe tu sugerencia aquí..." data-lang-placeholder-en="Write your suggestion here..." placeholder="Escribe tu sugerencia aquí..."></textarea>
+                     <button type="submit" class="btn btn-primary" data-lang-es="Enviar Sugerencia" data-lang-en="Send Suggestion">Enviar Sugerencia</button>
+                 </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="main-footer" id="footer">
+        <div class="footer-wave-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs><path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" /></defs>
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" class="wave-fill" />
+                </g>
+            </svg>
+        </div>
+        <div class="container footer-content">
+            <p>© 2025 TMG Hosting | Programador Jorge</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            particlesJS("particles-js", { particles: { number: { value: 80, density: { enable: true, value_area: 800 } }, color: { value: "#ffffff" }, shape: { type: "circle" }, opacity: { value: 0.5, random: false }, size: { value: 3, random: true }, line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.4, width: 1 }, move: { enable: true, speed: 6, direction: "none", random: false, straight: false, out_mode: "out", bounce: false } }, interactivity: { detect_on: "canvas", events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" }, resize: true }, modes: { repulse: { distance: 200, duration: 0.4 }, push: { particles_nb: 4 } } }, retina_detect: true });
+
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.getAttribute('data-tab');
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    button.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+
+            if (currentTheme) {
+                document.body.classList.add(currentTheme);
+            }
+
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                let theme = 'light';
+                if (document.body.classList.contains('dark-mode')) {
+                    theme = 'dark-mode';
+                }
+                localStorage.setItem('theme', theme);
+            });
+
+            const languageSelect = document.getElementById('language-select');
+            const translatableElements = document.querySelectorAll('[data-lang-es]');
+            const placeholderElements = document.querySelectorAll('[data-lang-placeholder-es]');
+            
+            const changeLanguage = (lang) => {
+                translatableElements.forEach(el => {
+                    const newText = el.getAttribute(`data-lang-${lang}`);
+                    if (newText) {
+                        el.innerText = newText;
+                    }
+                });
+
+                placeholderElements.forEach(el => {
+                    const newPlaceholder = el.getAttribute(`data-lang-placeholder-${lang}`);
+                    if (newPlaceholder) {
+                        el.placeholder = newPlaceholder;
+                    }
+                });
+                
+                localStorage.setItem('language', lang);
+                languageSelect.value = lang;
+            };
+
+            languageSelect.addEventListener('change', (e) => {
+                changeLanguage(e.target.value);
+            });
+
+            const savedLanguage = localStorage.getItem('language') || 'es';
+            changeLanguage(savedLanguage);
+        });
+    </script>
+</body>
+</html>
